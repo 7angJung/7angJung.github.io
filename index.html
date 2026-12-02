@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Peter's Community — a small-group community board</title>
+<meta name="description" content="Peter's Community is a lightweight community board for small groups. MVP in development.">
+<style>
+  :root { --ink:#1A2233; --sub:#5B6577; --line:#E3E7EE; --bg:#FBFCFE; --accent:#0E9F7E; --blue:#2F6FED; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--ink); font-family:-apple-system,BlinkMacSystemFont,"Noto Sans KR","Segoe UI",sans-serif; line-height:1.6; }
+  main { max-width:880px; margin:0 auto; padding:56px 20px 72px; }
+  .tag { display:inline-block; font-size:13px; font-weight:700; color:var(--accent); border:1.5px solid var(--accent); border-radius:999px; padding:2px 12px; }
+  h1 { font-size:40px; line-height:1.2; margin:16px 0 8px; }
+  .lead { font-size:19px; color:var(--sub); margin:0 0 36px; }
+  section { border-top:1px solid var(--line); padding:28px 0; }
+  h2 { font-size:20px; margin:0 0 12px; }
+  ul { margin:0; padding-left:20px; }
+  li { margin:4px 0; }
+  .grid { display:grid; grid-template-columns:repeat(auto-fit,minmax(220px,1fr)); gap:14px; }
+  .card { background:#fff; border:1px solid var(--line); border-radius:12px; padding:16px 18px; }
+  .card b { display:block; margin-bottom:4px; }
+  .status td { padding:6px 14px 6px 0; vertical-align:top; }
+  .status td:first-child { color:var(--sub); white-space:nowrap; }
+  a { color:var(--blue); }
+  footer { color:var(--sub); font-size:14px; border-top:1px solid var(--line); padding-top:20px; }
+</style>
+</head>
+<body>
+<main>
+  <span class="tag">MVP in development</span>
+  <h1>Peter's Community</h1>
+  <p class="lead">A lightweight community board where small groups can post, comment and react — fast to load, simple to run.</p>
+
+  <section>
+    <h2>The problem</h2>
+    <p>Small groups (study groups, clubs, side-project teams) end up scattering their discussions across chat rooms, where useful posts get buried and are hard to find again. General-purpose forums are too heavy for a group of a few dozen people, and self-hosted boards are slow and costly for a single maintainer to operate.</p>
+  </section>
+
+  <section>
+    <h2>Who it is for</h2>
+    <p>Small groups of roughly 10–100 members who want one persistent place for posts and discussion, and the person who runs that space for them.</p>
+  </section>
+
+  <section>
+    <h2>MVP scope</h2>
+    <div class="grid">
+      <div class="card"><b>Posts</b>Write, edit and delete posts with images.</div>
+      <div class="card"><b>Discussion</b>Comments and likes on every post.</div>
+      <div class="card"><b>Search &amp; list</b>Searchable post list with view counts.</div>
+      <div class="card"><b>Accounts</b>Sign-up, login and profile image.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Current status</h2>
+    <table class="status">
+      <tr><td>Stage</td><td>MVP built and tested (2026.06 – 2026.08); preparing the public release.</td></tr>
+      <tr><td>Done</td><td>Core features above; container build and zero-downtime deployment pipeline; query and cache optimisation (list response 11.18 ms → 1.17 ms in local tests).</td></tr>
+      <tr><td>Next</td><td>Public MVP release target: 2027-01 · invite first groups · notifications and group-level spaces.</td></tr>
+    </table>
+  </section>
+
+  <section>
+    <h2>How we plan to use AWS</h2>
+    <ul>
+      <li>Application containers on Amazon ECS, images in Amazon ECR</li>
+      <li>Amazon RDS for MySQL and Amazon ElastiCache for Redis</li>
+      <li>Amazon S3 + CloudFront for images and static assets</li>
+      <li>CI/CD with GitHub Actions and AWS Systems Manager</li>
+    </ul>
+  </section>
+
+  <footer>
+    Contact: <a href="mailto:peter@peter-ktb4.cloud">peter@peter-ktb4.cloud</a> · peter-ktb4.cloud
+  </footer>
+</main>
+</body>
+</html>
